@@ -132,6 +132,8 @@
   .cuota .m span{display:block;font-size:10.5px;color:var(--muted)}
   .cuota .st{text-align:right}
   .pagar{text-align:right}
+  .nota-pago{display:block;margin-top:8px}
+  .nota-pago b{display:inline}
   .btn-pagar{border:0;border-radius:8px;background:var(--savia-600);color:#fff;font:700 12px Poppins,sans-serif;padding:6px 14px;cursor:pointer;box-shadow:0 4px 10px -6px rgba(47,176,47,.9)}
   .btn-pagar:hover{background:var(--savia-700)}
   .btn-pagar{min-width:72px;position:relative}
@@ -282,7 +284,7 @@
 
     <div class="aviso-pago">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:0 0 auto"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-      <div><b>¿Cómo pago?</b>Con el botón «Pagar» se abre Mercado Pago (tarjeta, Yape o Plin). Las cuotas se pagan en orden: al pagar una se habilita la siguiente, así puedes adelantar. Con beca, cada cuota se habilita cuando se actualiza la beca. También puedes pagar en caja de tu sede. Montos al <span id="corte"></span>; si acabas de pagar, puede tardar unos minutos en reflejarse.</div>
+      <div><b>¿Cómo pago?</b>Con el botón «Pagar» se abre Mercado Pago (tarjeta, Yape o Plin). Las cuotas se pagan en orden: al pagar una se habilita la siguiente, así puedes adelantar. Con beca, cada cuota se habilita cuando se actualiza la beca. También puedes pagar en caja de tu sede.<span class="nota-pago"><b>Ten en cuenta:</b> si acabas de pagar, puede tardar unos minutos en reflejarse.</span></div>
     </div>
   </main>
 
@@ -496,7 +498,6 @@ function pintar(al) {
     : `<section class="card card-pad vacio">No tiene ciclos vigentes en este momento.</section>`;
   $("historial").innerHTML = his.length ? his.map((m) => tarjetaCiclo(m, false, al)).join("")
     : `<section class="card card-pad vacio">Aún no tiene ciclos anteriores.</section>`;
-  $("corte").textContent = fecha(HOY);
 
   $("screen-search").classList.add("hidden");
   $("screen-report").classList.remove("hidden");
