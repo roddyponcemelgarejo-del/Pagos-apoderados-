@@ -65,4 +65,20 @@ Si una página del listado responde 500 (un registro roto), se relee en tramos d
 
 ## Despliegue
 
-Pendiente de aprobación. Necesita Node 20+, HTTPS y las variables de `env.example`.
+Publicado en https://pagos-apoderado.savia.147.182.132.191.sslip.io (servidor `147.182.132.191`).
+
+| | |
+|---|---|
+| Código | `/opt/pagos-apoderados` |
+| Variables | `/etc/pagos-apoderados/pagos.env` (640, `root:pagosapoderados`) |
+| Servicio | `pagos-apoderados` (systemd, usuario `pagosapoderados`, `127.0.0.1:8087`) |
+| HTTPS | Caddy (`/opt/savia-proxy/Caddyfile`); la dirección anterior `pagos.147.182.132.191.sslip.io` redirige |
+
+Actualizar:
+
+```bash
+git archive --format=tar HEAD | ssh root@147.182.132.191 'tar -x -C /opt/pagos-apoderados'
+ssh root@147.182.132.191 'systemctl restart pagos-apoderados && journalctl -u pagos-apoderados -n 5 --no-pager'
+```
+
+Probar el pago en Chrome: algunos navegadores integrados hacen fallar la página de Mercado Pago.
