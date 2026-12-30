@@ -1,0 +1,14 @@
+{
+  "name": "pagos-apoderados",
+  "private": true,
+  "type": "module",
+  "description": "Panel de pagos para apoderados de la Academia Savia",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node --env-file=.env.local server.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  }
+}
