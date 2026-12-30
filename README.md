@@ -65,14 +65,15 @@ Si una página del listado responde 500 (un registro roto), se relee en tramos d
 
 ## Despliegue
 
-Publicado en https://pagos-apoderado.savia.147.182.132.191.sslip.io (servidor `147.182.132.191`).
+Publicado en **https://pagosapoderado.savia.school** (Cloudflare, proxy activo) y en
+https://pagos.apoderado.savia.147.182.132.191.sslip.io (servidor `147.182.132.191`).
 
 | | |
 |---|---|
 | Código | `/opt/pagos-apoderados` |
 | Variables | `/etc/pagos-apoderados/pagos.env` (640, `root:pagosapoderados`) |
 | Servicio | `pagos-apoderados` (systemd, usuario `pagosapoderados`, `127.0.0.1:8087`) |
-| HTTPS | Caddy (`/opt/savia-proxy/Caddyfile`); la dirección anterior `pagos.147.182.132.191.sslip.io` redirige |
+| HTTPS | Caddy (`/opt/savia-proxy/Caddyfile`); las direcciones anteriores `pagos.…sslip.io` y `pagos-apoderado.savia.…sslip.io` redirigen |
 
 Actualizar:
 
